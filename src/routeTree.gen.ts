@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as PackersAndMoversCityRouteImport } from './routes/packers-and-movers.$city'
 import { Route as ServicesServiceRouteImport } from './routes/services.$service'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
+  id: '/terms-of-service',
+  path: '/terms-of-service',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackersAndMoversCityRoute = PackersAndMoversCityRouteImport.update({
@@ -31,30 +37,47 @@ const ServicesServiceRoute = ServicesServiceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/packers-and-movers/$city': typeof PackersAndMoversCityRoute
   '/services/$service': typeof ServicesServiceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/packers-and-movers/$city': typeof PackersAndMoversCityRoute
   '/services/$service': typeof ServicesServiceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/terms-of-service': typeof TermsOfServiceRoute
   '/packers-and-movers/$city': typeof PackersAndMoversCityRoute
   '/services/$service': typeof ServicesServiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/packers-and-movers/$city' | '/services/$service'
+  fullPaths:
+    | '/'
+    | '/terms-of-service'
+    | '/packers-and-movers/$city'
+    | '/services/$service'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/packers-and-movers/$city' | '/services/$service'
-  id: '__root__' | '/' | '/packers-and-movers/$city' | '/services/$service'
+  to:
+    | '/'
+    | '/terms-of-service'
+    | '/packers-and-movers/$city'
+    | '/services/$service'
+  id:
+    | '__root__'
+    | '/'
+    | '/terms-of-service'
+    | '/packers-and-movers/$city'
+    | '/services/$service'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TermsOfServiceRoute: typeof TermsOfServiceRoute
   PackersAndMoversCityRoute: typeof PackersAndMoversCityRoute
   ServicesServiceRoute: typeof ServicesServiceRoute
 }
@@ -66,6 +89,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-of-service': {
+      id: '/terms-of-service'
+      path: '/terms-of-service'
+      fullPath: '/terms-of-service'
+      preLoaderRoute: typeof TermsOfServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/packers-and-movers/$city': {
@@ -87,6 +117,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TermsOfServiceRoute: TermsOfServiceRoute,
   PackersAndMoversCityRoute: PackersAndMoversCityRoute,
   ServicesServiceRoute: ServicesServiceRoute,
 }

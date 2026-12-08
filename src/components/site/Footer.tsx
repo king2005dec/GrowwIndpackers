@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import {
   Facebook,
@@ -167,13 +168,21 @@ export function Footer() {
             © {new Date().getFullYear()} Groww India Packers and Movers. All rights reserved.
           </p>
           <ul className="flex gap-5">
-            {["Privacy Policy", "Terms of Service", "Refund Policy"].map((l) => (
-              <li key={l}>
-                <a href="#home" className="hover:text-secondary">
-                  {l}
-                </a>
-              </li>
-            ))}
+            <li>
+              <a href="#home" className="hover:text-secondary">
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <Link to="/terms-of-service" className="hover:text-secondary">
+                Terms of Service
+              </Link>
+            </li>
+            <li>
+              <a href="#home" className="hover:text-secondary">
+                Refund Policy
+              </a>
+            </li>
           </ul>
         </div>
       </div>
